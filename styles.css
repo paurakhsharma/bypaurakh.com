@@ -1,0 +1,249 @@
+/* Tokens. --stop colours the full stop and nothing else. */
+:root {
+  color-scheme: light dark;
+  --ground: #F1F2F0;
+  --ink: #17191A;
+  --soft: #545A5C;
+  --rule: #D3D7D4;
+  --stop: #BF4F00;
+  --edge: rgb(0 0 0 / 0.12);
+  --text-gutter: 20px;
+  --card-gutter: 12px;
+}
+
+.bothcut {
+  --card: #000000;
+  --ink: #F4F5F2;
+  --soft: #B4B8BC;
+  --tag: #1C1E21;
+  --stop: #FF9838;
+  --edge: rgb(255 255 255 / 0.16);
+}
+.truepaper { --card: #E8E2D4; --ink: #1C1A16; --soft: #5C564A; --tag: #FDFBF6; }
+.billmark { --card: #C6D2C8; --ink: #16211C; --soft: #43514A; --tag: #FCFDFB; }
+.stridestory { --card: #FCFDFC; --ink: #17191A; --soft: #545A5C; --tag: #E9EBE9; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0D0E0F;
+    --ink: #F0F2F1;
+    --soft: #A7ADAE;
+    --rule: #2A2D2F;
+    --stop: #FF9838;
+    --edge: rgb(255 255 255 / 0.16);
+  }
+  .bothcut { --card: #1C1E21; --tag: #2C2F33; }
+  .truepaper { --card: #2B2824; --ink: #F1ECE1; --soft: #B8B1A2; --tag: #3A362F; }
+  .billmark { --card: #26322C; --ink: #EAF0EB; --soft: #A9B7AE; --tag: #38463F; }
+  .stridestory { --card: #212426; --ink: #F0F2F1; --soft: #A7ADAE; --tag: #313538; }
+}
+
+/* Base */
+*, *::before { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--ground);
+}
+body {
+  margin: 0;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+h1, h2, p { margin: 0; overflow-wrap: break-word; }
+p { max-width: 60ch; }
+.soft { color: var(--soft); }
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Links */
+a {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--ink);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  transition: opacity 100ms;
+}
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+a:active { opacity: 0.6; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: calc(var(--text-gutter) + env(safe-area-inset-left));
+  background: var(--ground);
+}
+.skip:not(:focus) { clip-path: inset(50%); }
+
+/* Hub */
+.hub { max-width: 37.5rem; margin-inline: auto; padding-top: 64px; }
+.hero { padding-inline: var(--text-gutter); }
+.hub h1 {
+  /* The 20vw cap only acts when enlarged text would run off the screen. */
+  font-size: min(clamp(3.5rem, 2.75rem + 3vw, 5rem), 20vw);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.lead {
+  margin: 16px 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.note { margin-top: 28px; }
+.keep { white-space: nowrap; }
+.stop { color: var(--stop); }
+.lead .stop { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lead .stop { animation: land 360ms cubic-bezier(0.16, 1, 0.3, 1) 240ms backwards; }
+}
+@keyframes land {
+  from { opacity: 0; transform: translateY(-0.5em); }
+}
+
+/* Cards. The name is first in the source; the grid lifts icon and tag above it. */
+.cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+  padding-inline: var(--card-gutter);
+  outline: none;
+}
+.card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--card);
+  color: var(--ink);
+}
+.card > * { grid-column: 1 / -1; }
+.card h2 { margin-top: 20px; }
+h2, .plain h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.kind, .free { color: var(--soft); }
+.does { margin-top: 12px; }
+.cost { margin-top: 28px; }
+.free, .price { display: block; }
+.price {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.card .icon {
+  grid-area: 1 / 1;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  outline: 1px solid var(--edge);
+  outline-offset: -1px;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  background: var(--tag);
+  color: var(--soft);
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.card .tag {
+  grid-area: 1 / 2;
+  place-self: start end;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--tag);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.state, .more { display: block; padding-left: 15px; }
+.state { position: relative; font-weight: 600; }
+.more { color: var(--soft); }
+.state::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(0.65em - 4.5px);
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+/* A hard-edged half fill, not a visible gradient. */
+.testing .state::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%) border-box; }
+
+/* Enlarged text on a phone: the tag drops below the icon. Never applies at default size from 320 px. */
+@media (max-width: 17em) {
+  .card .tag { grid-area: 2 / 1 / auto / -1; justify-self: start; margin-top: 12px; }
+}
+
+/* Footer */
+footer {
+  width: calc(100% - 2 * var(--text-gutter));
+  max-width: calc(37.5rem - 2 * var(--text-gutter));
+  margin: 64px auto 0;
+  padding-block: 20px 40px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Privacy */
+.plain main {
+  max-width: calc(60ch + 2 * var(--text-gutter));
+  margin-inline: auto;
+  padding: 20px var(--text-gutter) 0;
+}
+.plain footer { max-width: 60ch; }
+.plain h1 { margin: 40px 0 12px; }
+.plain h2 { margin: 40px 0 12px; }
+
+/* Wide. em queries, so larger text falls back to one column. */
+@media (min-width: 60em) {
+  :root { --text-gutter: 40px; --card-gutter: 40px; }
+  .hub {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+    max-width: calc(1120px + 2 * var(--text-gutter));
+    padding-inline: var(--text-gutter);
+  }
+  .hero, .cards { padding-inline: 0; }
+  .cards { gap: 16px; margin-top: 0; }
+  .card { padding: 32px; }
+  .hub + footer {
+    max-width: 1120px;
+    margin-top: 96px;
+  }
+}
+@media (min-width: 60em) and (min-height: 40em) {
+  .hero { position: sticky; top: 64px; }
+}
+
+@media (forced-colors: active) {
+  .card { border: 1px solid; }
+  .stop { color: CanvasText; }
+}

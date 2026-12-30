@@ -278,7 +278,7 @@ Use these strings exactly. Items marked + are additions to the brief, for Paurak
 | Lead | Well-designed apps, one payment, yours forever. |
 | Under the lead | No subscriptions, no ads. |
 | Note + | None of these are on the App Store yet. "In TestFlight" means an app is being tested before release. |
-| Bothcut | Dual-camera recorder / One take, portrait and landscape at once. A take you can never lose. / 5 free takes, then / $4.99 once. |
+| Bothcut – Dual Camera Recorder | Portrait + landscape, one take / One take, portrait and landscape at once. A take you can never lose. / 5 free takes, then / $4.99 once. |
 | Truepaper | Document scanner / Scan paper to clean PDFs on your iPhone. / 3 free scans, then / $4.99 once. |
 | Billmark | Invoice maker / The invoice itself is the editor. Everything stays on your device. / First 3 invoices free, then / $4.99 once. |
 | StrideStory | Turn your runs into Instagram stories. / Free, with a one-time unlock / $4.99 once. |
